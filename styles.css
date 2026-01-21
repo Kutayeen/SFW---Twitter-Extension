@@ -1,0 +1,43 @@
+/* SFW Mode - Blur Styles */
+
+:root {
+  --sfw-blur-amount: 15px;
+}
+
+/* Ana blur kuralı - Boyutlandırmayı bozmaması için minimum müdahale */
+.sfw-blurred {
+  transition: filter 0.2s ease-out !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  filter: blur(var(--sfw-blur-amount)) brightness(1.1) !important;
+  /* ÖNEMLİ: Alt katmanlara hover'ın geçmesini engellemek için */
+  pointer-events: auto !important;
+  /* Bleeding (kenarlardan taşma) etkisini azaltmak ama layout bozmamak için */
+  transform: scale(1.02);
+}
+
+/* Hover durumunda blur'u kaldır */
+.sfw-blurred:hover,
+.sfw-blurred:active {
+  filter: none !important;
+  transform: scale(1);
+  transition: filter 0.1s ease-in, transform 0.1s ease-in !important;
+}
+
+/* Video üstündeki saydam katmanların (overlay) blur'u engellememesi için */
+.sfw-blurred video,
+.sfw-blurred img {
+  pointer-events: none !important;
+}
+
+/* Konteyner hover edildiğinde içindeki her şeyi aç */
+.sfw-blurred:hover video,
+.sfw-blurred:hover img,
+.sfw-blurred:hover div {
+  filter: none !important;
+}
+
+/* Performans ve stabilite */
+div.sfw-blurred {
+  will-change: filter, transform;
+}
